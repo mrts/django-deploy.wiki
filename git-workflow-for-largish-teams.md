@@ -101,7 +101,7 @@ cd project
 git checkout --track origin/devel
 ```
 
-## Everyday work
+## Everyday work on a task branch
 
 ```sh
 git checkout -b task-1 devel
@@ -118,6 +118,12 @@ git checkout devel
 git pull --rebase
 git checkout task-1
 git rebase devel # NB! use merge if non-fast-forward
+```
+
+When the task is done and has been reviewed, merge it to `devel`
+```sh
+git checkout devel
+git merge --no-ff task-1 # always generate a merge commit
 ```
 
 ## Branching
@@ -153,4 +159,20 @@ Pull changes from the central repository into the current branch (note that `--r
 git pull --rebase
 ```
 
+Delete the shared branch `task-1`
+```sh
+git checkout devel
+git branch -d task-1
+git push origin :task-1
+```
+
 ## Merging
+
+When merging to `devel` or `master`, use `--no-ff`
+
+```sh
+git checkout devel
+git merge --no-ff task-1 # always generate a merge commit
+```
+
+Undo a merge
