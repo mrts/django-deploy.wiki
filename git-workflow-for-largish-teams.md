@@ -65,4 +65,23 @@ for the recommended tagging format.
 
 # Reference
 
-This section contains command reference for working according to the principles outlined above.
+This section contains command reference for working with *git* according to the principles outlined above.
+
+## Recommended git settings
+
+```sh
+git config --global color.ui true
+git config --global alias.hist 'log --pretty=format:"%h %ad | %s%d [%an]" --graph --date=short'
+git config --global core.whitespace "fix,trailing-space,space-before-tab"
+git config --global apply.whitespace "fix,trailing-space,space-before-tab"
+git config --global difftool.prompt false
+git config --global mergetool.prompt false
+
+git config branch.autosetupmerge true
+git config branch.autosetuprebase always # use rebase when pulling
+git config devel.mergeoptions '--no-ff'
+git config master.mergeoptions '--no-ff'
+```
+
+Additionally, [consistent CRLF handling](http://progit.org/book/ch7-1.html) is essential,
+but depends on the project conventions.
