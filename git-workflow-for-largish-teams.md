@@ -27,7 +27,7 @@ production release by definition.
 Development never happens on `devel` directly. Instead task branches
 (also known as _feature_ or _topic_ branches) are used to
 develop new features for or fix defects in the upcoming release.
-Tasks branches keep task-related changes self-contained and facilitate
+Task branches keep task-related changes self-contained and facilitate
 reviewing.
 
 Task branches branch off from and track `develop`. They are usually shared.
@@ -44,10 +44,10 @@ The merge is always explicitly recorded (i.e. `--no-ff` is used).
 When a defect that must be repaired immediately is discovered in the
 production release, a hotfix branch is directly branched off from `master`.
 
-When the fix is finished, the hotfix branch needs to be merged back both into `master`
-and `devel`. The merge to `master` is always explicitly recorded (i.e. `--no-ff` is used).
-However, `devel` can be either rebased on master (if the rebase does not change history
-and break developers' cloned repositories) or changes from master can be merged or the hotfix
-branch can be explicitly merged.
+When the fix is finished, the hotfix branch needs to be merged back both
+into `master` and `devel`. The merge to `master` is always explicitly recorded
+(i.e. `--no-ff` is used). However, `devel` can be either rebased on or merge the changes from master
+(if the rebase does not change history and break developers' cloned repositories)
+or the hotfix branch can be explicitly merged.
 
 ## Release branches
