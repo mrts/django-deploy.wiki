@@ -53,7 +53,7 @@ or the hotfix branch can be explicitly merged.
 ## Release branches
 
 Release branches are branched from `devel` after it is deemed suitable for production and
-the whole team has done a final review of the prospective changes. The branch contains
+the team has done a final review of the prospective changes. The branch contains
 finishing touches related to release management: incrementing the version number,
 packaging and documentation updates etc.
 
@@ -63,4 +63,6 @@ back both into `master` and `devel`. Similar considerations apply.
 After the merge, the version is tagged on `master`. See the [Semantic Versioning Specification](http://semver.org/)
 for the recommended tagging format.
 
-# Guidelines
+# Reference
+
+This section contains command reference for working according to the principles outlined above.
