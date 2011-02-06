@@ -74,6 +74,7 @@ Additionally, you should explore using `git stash` on your own.
 ## Recommended git settings
 
 ```sh
+# global settings
 git config --global color.ui true
 git config --global alias.hist 'log --pretty=format:"%h %ad | %s%d [%an]" --graph --date=short'
 git config --global core.whitespace "fix,trailing-space,space-before-tab"
@@ -81,6 +82,7 @@ git config --global apply.whitespace "fix,trailing-space,space-before-tab"
 git config --global difftool.prompt false
 git config --global mergetool.prompt false
 
+# repo-specific settings
 git config branch.autosetupmerge true
 git config branch.autosetuprebase always # use rebase when pulling
 git config devel.mergeoptions '--no-ff'
@@ -90,9 +92,37 @@ git config master.mergeoptions '--no-ff'
 Additionally, [consistent CRLF handling](http://progit.org/book/ch7-1.html) is essential,
 but depends on the project conventions.
 
+## Setting up
+
+```sh
+git clone git@host:project.git
+cd project
+... apply settings as above ...
+git checkout --track origin/devel
+```
+
+## Everyday work
+
+```sh
+git checkout -b task-1 devel
+... work ...
+git diff # review
+git add foo
+git commit -m "Changed foo."
+# or use `git commit -am` to autocommit all changed files
+git push --set-upstream origin task-1 # share with others
+... others change task-1 and push ...
+git pull --rebase
+... devel has changed upstream ...
+git checkout devel
+git pull --rebase
+git checkout task-1
+git rebase devel # NB! use merge if non-fast-forward
+```
+
 ## Branching
 
-Create a local branch `task-1` and share it (by creating a remote branch):
+Create a local branch `task-1` and share it (by creating a remote branch)
 
 ```sh
 git checkout -b task-1 devel
@@ -116,6 +146,11 @@ Clean up the list of remote branches (retain only the ones that still exist)
 
 ```sh
 git remote prune origin
+```
+
+Pull changes from the central repository into the current branch (note that `--rebase` is used to avoid polluting the timeline with unnecessary micro-merges)
+```sh
+git pull --rebase
 ```
 
 ## Merging
