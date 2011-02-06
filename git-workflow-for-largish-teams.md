@@ -120,36 +120,36 @@ git checkout task-1
 git rebase devel # NB! use merge if non-fast-forward
 ```
 
-When the task is done and has been reviewed, merge it to `devel`
+When the task is done and has been reviewed, merge it to `devel` and delete it if it is no longer needed
 ```sh
+git diff devel # review while on task-1
 git checkout devel
 git merge --no-ff task-1 # always generate a merge commit
+
+git branch -d task-1
+git push origin :task-1
 ```
 
 ## Branching
 
 Create a local branch `task-1` and share it (by creating a remote branch)
-
 ```sh
 git checkout -b task-1 devel
 git push --set-upstream origin task-1
 ```
 
 Create a local branch `task-2` that tracks an existing remote branch
-
 ```sh
 git fetch origin # refresh branch list
 git checkout --track origin/task-2
 ```
 
 Create a local branch `task-3` from uncommitted changes in the repository
-
 ```sh
 git stash branch task-3
 ```
 
 Clean up the list of remote branches (retain only the ones that still exist)
-
 ```sh
 git remote prune origin
 ```
@@ -166,13 +166,43 @@ git branch -d task-1
 git push origin :task-1
 ```
 
-## Merging
+## Diffs and information
+
+Use `git difftool` instead of plain `diff` when doing larger code reviews.
+
+```sh
+git difftool 
+```
+
+Detect renames and don't show deleted files
+
+```sh
+git diff -M --diff-filter=ACMRTUXB
+# Added (A), Copied (C), Deleted (D), Modified (M), Renamed (R), type changed (T), Unmerged (U), Unknown (X), pairing Broken (B)
+```
+
+## Merging and rebasing
+
+Use `rebase` only when it does not break other developer's history.
 
 When merging to `devel` or `master`, use `--no-ff`
-
 ```sh
 git checkout devel
 git merge --no-ff task-1 # always generate a merge commit
 ```
 
-Undo a merge
+Undo a merge or rebase
+```sh
+git reset --hard ORIG_HEAD # or HEAD@{1}
+```
+
+When a merge conflict occurs and you want to use the upstream version of the file
+```sh
+git checkout --theirs filename # or --ours for the version in current branch
+```
+
+Graphical merge tools, and especially meld, make merge conflict resolution a pleasant experience
+```sh
+sudo apt-get install meld # or k3diff
+git mergetool
+```
