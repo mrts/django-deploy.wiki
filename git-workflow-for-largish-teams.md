@@ -168,9 +168,14 @@ git push origin :task-1
 
 ## Diffs and history information
 
+Familiarize yourself with ancestry references
+
+ * see http://progit.org/book/ch6-1.html
+ * `HEAD~2` and `HEAD^^` both refer to the second ancestor of current head.
+
 Use `log` or `hist` for examining history.
 
-Use `show` to see a historic commit.
+Use `show` to see the contents of a commit.
 
 Use `git difftool` instead of plain `diff` when doing larger code reviews. Graphical tools are helpful.
 
@@ -219,7 +224,7 @@ git mergetool
 
 Abandon changes that have not been committed
 ```sh
-git reset --hard
+git reset --hard # add origin/branchname to abandon changes in local branch
 ```
 
 Unstage changes that have not been committed
