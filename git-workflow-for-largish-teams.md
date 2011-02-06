@@ -194,6 +194,11 @@ git diff -M --diff-filter=ACMRTUXB
 # Added (A), Copied (C), Deleted (D), Modified (M), Renamed (R), type changed (T), Unmerged (U), Unknown (X), pairing Broken (B)
 ```
 
+Show a semantic tree state identifier, useful for labeling (like `svnversion`, only better)
+```sh
+git describe # also --all --dirty --long --abbrev=8
+```
+
 ## Merging and rebasing
 
 Use `rebase` only when it does not break other developer's history.
@@ -246,4 +251,16 @@ Uncommit latest changes from a single file
 ```sh
 git reset HEAD^ -- the-file
 git commit --amend # commit other changes, but not the-file
+```
+
+## Cleaning
+
+Remove untracked files
+```sh
+git clean # possibly with -d, -n, -X and -x
+```
+
+Let `git` do internal cleanup
+```sh
+git gc
 ```
