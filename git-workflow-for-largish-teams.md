@@ -67,7 +67,7 @@ for the recommended tagging format.
 
 # Reference
 
-This section contains command reference for working with *git* according to the principles outlined above.
+This section contains command reference for working with **git** according to the principles outlined above.
 
 Additionally, you should explore using `git stash` on your own.
 
