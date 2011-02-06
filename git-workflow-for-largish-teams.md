@@ -117,7 +117,7 @@ git pull --rebase
 git checkout devel
 git pull --rebase
 git checkout task-1
-git rebase devel # NB! use merge if non-fast-forward
+git rebase devel # NB! use merge if non-fast-forward or if it is important to mark that merge has occurred
 ```
 
 When the task is done and has been reviewed, merge it to `devel` and delete it if it is no longer needed
