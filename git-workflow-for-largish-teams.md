@@ -1,6 +1,6 @@
 Based on, but not identical to [Vincent Driessen's blog post](http://nvie.com/posts/a-successful-git-branching-model/).
 
-# General principles
+# Overview
 
 There is a central code repository that contains two main
 branches with infinite lifetime:
@@ -30,13 +30,13 @@ develop new features for or fix defects in the upcoming release.
 Task branches keep task-related changes self-contained and facilitate
 reviewing.
 
-Task branches branch off from and track `develop`. They are usually shared.
+Task branches branch off from and track `devel`. They are usually shared.
 
 `devel` changes are regularly merged into task branches, either
 by `rebase` if the merge is trivial (a fast-forward that does not
 introduce conflicts) or by real `merge` otherwise.
 
-When a task is finished, it is first reviewed and then merged back into `develop`.
+When a task is finished, it is first reviewed and then merged back into `devel`.
 The merge is always explicitly recorded (i.e. `--no-ff` is used).
 
 ## Hotfix branches
@@ -51,3 +51,16 @@ into `master` and `devel`. The merge to `master` is always explicitly recorded
 or the hotfix branch can be explicitly merged.
 
 ## Release branches
+
+Release branches are branched from `devel` after it is deemed suitable for production and
+the whole team has done a final review of the prospective changes. The branch contains
+finishing touches related to release management: incrementing the version number,
+packaging and documentation updates etc.
+
+As with hotfix branches above, when the release branch is finished, it needs to be merged
+back both into `master` and `devel`. Similar considerations apply.
+
+After the merge, the version is tagged on `master`. See the [Semantic Versioning Specification](http://semver.org/)
+for the recommended tagging format.
+
+# Guidelines
