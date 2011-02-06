@@ -172,7 +172,7 @@ Use `log` or `hist` for examining history.
 
 Use `show` to see a historic commit.
 
-Use `git difftool` instead of plain `diff` when doing larger code reviews.
+Use `git difftool` instead of plain `diff` when doing larger code reviews. Graphical tools are helpful.
 
 Use `git diff devel` for ordinary task branch diffs.
 
@@ -209,8 +209,36 @@ When a merge conflict occurs and you want to use the upstream version of the fil
 git checkout --theirs filename # or --ours for the version in current branch
 ```
 
-Graphical merge tools, and especially meld, make merge conflict resolution a pleasant experience
+Graphical merge tools, and especially `meld`, make merge conflict resolution a pleasant experience
 ```sh
 sudo apt-get install meld # or k3diff
 git mergetool
+```
+
+## Amending
+
+Abandon changes that have not been committed
+```sh
+git reset --hard
+```
+
+Unstage changes that have not been committed
+```sh
+git reset
+```
+
+Extract specific files as they were in another commit
+```sh
+git checkout HEAD~2 -- path/to/file
+```
+
+Concatenate, remove or reorder commits
+```sh
+git rebase --interactive HEAD~2 
+```
+
+Uncommit latest changes from a single file
+```sh
+git reset HEAD^ -- the-file
+git commit --amend # commit other changes, but not the-file
 ```
