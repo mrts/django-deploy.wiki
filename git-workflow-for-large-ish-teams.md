@@ -1,0 +1,44 @@
+Based on, but not identical to [Vincent Driessen's blog post](http://nvie.com/posts/a-successful-git-branching-model/).
+
+# General principles
+
+There is a central code repository that contains two main
+branches with infinite lifetime:
+
+* `devel`
+* `master`
+
+`master` is the stable branch. The current state of `master`
+is always production-ready. Production environment runs on
+the `master` branch.
+
+`devel` is the integration branch with the latest delivered
+development changes for the next release. Staging environment
+and automated tests run on `devel`.
+
+When source code in the `devel` branch reaches a stable
+point and is ready to be released, all of the changes are
+merged into `master` and then tagged with a release number.
+When changes are merged into `master`, this is a new
+production release by definition. 
+
+## Task branches
+
+Development never happens on `devel` directly. Instead task branches
+(also known as _feature_ or _topic_ branches) are used to
+develop new features for or fix defects in the upcoming release.
+Tasks branches keep task-related changes self-contained and facilitate
+reviewing.
+
+Task branches branch off from and track `develop`. They are usually shared.
+
+`devel` changes are regularly merged into task branches, either
+by `rebase` if the merge is trivial (a fast-forward that does not
+introduce conflicts) or by real `merge` otherwise.
+
+When a task is finished, it is first reviewed and then merged back into `develop`.
+The merge is always explicitly recorded (i.e. `--no-ff` is used).
+
+## Release branches
+
+## Hotfix branches
