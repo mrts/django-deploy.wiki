@@ -50,6 +50,8 @@ into `master` and `devel`. The merge to `master` is always explicitly recorded
 (if the rebase does not change history and break developers' cloned repositories)
 or the hotfix branch can be explicitly merged.
 
+Hotfix branches are usually local.
+
 ## Release branches
 
 Release branches are branched from `devel` after it is deemed suitable for production and
@@ -66,6 +68,8 @@ for the recommended tagging format.
 # Reference
 
 This section contains command reference for working with *git* according to the principles outlined above.
+
+Additionally, you should explore using `git stash` on your own.
 
 ## Recommended git settings
 
@@ -85,3 +89,33 @@ git config master.mergeoptions '--no-ff'
 
 Additionally, [consistent CRLF handling](http://progit.org/book/ch7-1.html) is essential,
 but depends on the project conventions.
+
+## Branching
+
+Create a local branch `task-1` and share it (by creating a remote branch):
+
+```sh
+git checkout -b task-1 devel
+git push --set-upstream origin task-1
+```
+
+Create a local branch `task-2` that tracks an existing remote branch
+
+```sh
+git fetch origin # refresh branch list
+git checkout --track origin/task-2
+```
+
+Create a local branch `task-3` from uncommitted changes in the repository
+
+```sh
+git stash branch task-3
+```
+
+Clean up the list of remote branches (retain only the ones that still exist)
+
+```sh
+git remote prune origin
+```
+
+## Merging
