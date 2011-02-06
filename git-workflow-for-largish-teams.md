@@ -201,7 +201,7 @@ git describe # also --all --dirty --long --abbrev=8
 
 ## Merging and rebasing
 
-Use `rebase` only when it does not break other developer's history.
+Use `rebase` only when it does not break other developers' history.
 
 When merging to `devel` or `master`, use `--no-ff`
 ```sh
