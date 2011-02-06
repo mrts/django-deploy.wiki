@@ -144,7 +144,7 @@ git fetch origin # refresh branch list
 git checkout --track origin/task-2
 ```
 
-Create a local branch `task-3` from uncommitted changes in the repository
+Create a local branch `task-3` from uncommitted changes in the checkout
 ```sh
 git stash branch task-3
 ```
@@ -166,12 +166,20 @@ git branch -d task-1
 git push origin :task-1
 ```
 
-## Diffs and information
+## Diffs and history information
+
+Use `log` or `hist` for examining history.
+
+Use `show` to see a historic commit.
 
 Use `git difftool` instead of plain `diff` when doing larger code reviews.
 
+Use `git diff devel` for ordinary task branch diffs.
+
+However, if changes are not yet merged from `devel`, use the double-dot syntax that
+shows only the work your branch has introduced since its common ancestor with `devel`
 ```sh
-git difftool 
+git diff devel..task-1
 ```
 
 Detect renames and don't show deleted files
