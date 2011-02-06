@@ -170,7 +170,7 @@ git push origin :task-1
 
 Familiarize yourself with ancestry references
 
- * see http://progit.org/book/ch6-1.html
+ * see [the Pro Git book](http://progit.org/book/ch6-1.html)
  * `HEAD~2` and `HEAD^^` both refer to the second ancestor of current head.
 
 Use `log` or `hist` for examining history.
