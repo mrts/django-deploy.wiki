@@ -1,3 +1,6 @@
+    There should be one -- and preferably only one -- obvious way to do it.
+                                           The Zen of Python, by Tim Peters
+
 Based on, but not identical to [Vincent Driessen's blog post](http://nvie.com/posts/a-successful-git-branching-model/).
 
 # Overview
