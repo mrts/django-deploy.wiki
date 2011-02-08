@@ -5,8 +5,8 @@ Based on, but not identical to [Vincent Driessen's blog post](http://nvie.com/po
 There is a central code repository that contains two main
 branches with infinite lifetime:
 
-* `devel`
 * `master`
+* `devel`
 
 `master` is the stable branch. The current state of `master`
 is always production-ready. Production environment runs on
