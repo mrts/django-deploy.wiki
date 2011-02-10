@@ -240,6 +240,11 @@ Unstage changes that have not been committed
 git reset
 ```
 
+Undo last commit
+```sh
+git reset --soft HEAD^
+```
+
 Extract specific files as they were in another commit
 ```sh
 git checkout HEAD~2 -- path/to/file
