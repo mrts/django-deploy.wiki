@@ -149,6 +149,7 @@ git checkout --track origin/task-2
 
 Create a local branch `task-3` from uncommitted changes in the checkout
 ```sh
+git stash
 git stash branch task-3
 ```
 
