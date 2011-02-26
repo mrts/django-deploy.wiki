@@ -170,7 +170,7 @@ git branch -d task-1
 git push origin :task-1
 ```
 
-## Diffs and history information
+## Diffs and history
 
 Familiarize yourself with ancestry references
 
