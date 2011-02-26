@@ -231,6 +231,11 @@ git mergetool
 
 ## Amending
 
+Manually pick what will be commited
+```sh
+git add -p # or -i
+```
+
 Abandon changes that have not been committed
 ```sh
 git reset --hard # add origin/branchname to abandon changes in local branch
@@ -244,6 +249,11 @@ git reset
 Undo last commit
 ```sh
 git reset --soft HEAD^
+```
+
+Meld staged changes into the last commit
+```sh
+git commit --amend # use -a and -m as with ordinary `commit`
 ```
 
 Extract specific files as they were in another commit
