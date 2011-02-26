@@ -184,18 +184,17 @@ Use `show` to see the contents of a commit.
 
 Use `git difftool` instead of plain `diff` when doing larger code reviews. Graphical tools are helpful.
 
-Use `git diff devel` for ordinary task branch diffs.
+Use `git diff devel` for ordinary task branch diffs (while on the task branch).
 
-However, if changes are not yet merged from `devel`, use the double-dot syntax that
-shows only the work your branch has introduced since its common ancestor with `devel`
+Changes that occurred on `devel` since the topic branch `task-1` was started off it
 ```sh
-git diff devel..task-1
+git diff task-1...devel
 ```
 
 Detect renames and don't show deleted files
 
 ```sh
-git deleteless-diff # alias for -M --diff-filter=ACMRTUXB
+git deleteless-diff # alias for -M --diff-filter=ACMRTUXB, also explore --find-copies-harder -B -C
 # Added (A), Copied (C), Deleted (D), Modified (M), Renamed (R), type changed (T), Unmerged (U), Unknown (X), pairing Broken (B)
 ```
 
