@@ -80,6 +80,7 @@ Additionally, you should explore using `git stash` on your own.
 # global settings
 git config --global color.ui true
 git config --global alias.hist 'log --pretty=format:"%h %ad | %s%d [%an]" --graph --date=short'
+git config --global alias.deleteless-diff 'diff -M --diff-filter=ACMRTUXB'
 git config --global core.whitespace "fix,trailing-space,space-before-tab"
 git config --global apply.whitespace "fix,trailing-space,space-before-tab"
 git config --global difftool.prompt false
@@ -194,7 +195,7 @@ git diff devel..task-1
 Detect renames and don't show deleted files
 
 ```sh
-git diff -M --diff-filter=ACMRTUXB
+git deleteless-diff # alias for -M --diff-filter=ACMRTUXB
 # Added (A), Copied (C), Deleted (D), Modified (M), Renamed (R), type changed (T), Unmerged (U), Unknown (X), pairing Broken (B)
 ```
 
