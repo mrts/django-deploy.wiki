@@ -234,7 +234,7 @@ git mergetool
 
 Manually pick what will be commited
 ```sh
-git add -p # or -i
+git add --patch
 ```
 
 Abandon changes that have not been committed
