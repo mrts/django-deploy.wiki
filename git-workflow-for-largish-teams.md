@@ -230,7 +230,7 @@ sudo apt-get install meld # or k3diff
 git mergetool
 ```
 
-## Amending
+## Committing and amending
 
 Manually pick what will be commited
 ```sh
