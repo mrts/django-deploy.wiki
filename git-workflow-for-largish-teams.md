@@ -33,7 +33,8 @@ develop new features for or fix defects in the upcoming release.
 Task branches keep task-related changes self-contained and facilitate
 reviewing.
 
-Task branches branch off from and track `devel`. They are usually shared.
+Task branches branch off from and track `devel`. They are shared if multiple
+developers work on the same task, otherwise local.
 
 `devel` changes are regularly merged into task branches, either
 by `rebase` if the merge is trivial (a fast-forward that does not
