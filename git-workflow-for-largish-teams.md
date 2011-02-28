@@ -27,7 +27,7 @@ production release by definition.
 
 ## Task branches
 
-Development never happens on `devel` directly. Instead task branches
+Development does not happen on `devel` directly. Instead task branches
 (also known as _feature_ or _topic_ branches) are used to
 develop new features for or fix defects in the upcoming release.
 Task branches keep task-related changes self-contained and facilitate
