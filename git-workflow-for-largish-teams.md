@@ -273,6 +273,18 @@ git reset HEAD^ -- the-file
 git commit --amend # commit other changes, but not the-file
 ```
 
+## Tagging
+
+Create an annotated tag
+```sh
+git tag -a v1.1.1 -m "Tagged version 1.1.1"
+```
+
+Share it upstream
+```sh
+git push --tags
+```
+
 ## Cleaning
 
 Remove untracked files
