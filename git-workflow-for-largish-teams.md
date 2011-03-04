@@ -84,6 +84,7 @@ git config --global alias.hist 'log --pretty=format:"%h %ad | %s%d [%an]" --grap
 git config --global alias.deleteless-diff 'diff -M --diff-filter=ACMRTUXB'
 git config --global core.whitespace "fix,trailing-space,space-before-tab"
 git config --global apply.whitespace "fix,trailing-space,space-before-tab"
+git config --global merge.tool meld # or kdiff3
 git config --global difftool.prompt false
 git config --global mergetool.prompt false
 
