@@ -85,7 +85,7 @@ git config --global alias.deleteless-diff 'diff -M --diff-filter=ACMRTUXB'
 git config --global core.whitespace "fix,trailing-space,space-before-tab"
 git config --global apply.whitespace "fix,trailing-space,space-before-tab"
 git config --global merge.tool meld # or kdiff3, or on Windows, use p4merge:
-# git config --global mergetool.p4merge.cmd 'p4merge.exe \"$BASE\" \"$LOCAL\" \"$REMOTE\" \"$MERGED\"'
+# git config --global mergetool.p4merge.cmd 'p4merge.exe \\"$BASE\\" \\"$LOCAL\\" \\"$REMOTE\\" \\"$MERGED\\"'
 git config --global difftool.prompt false
 git config --global mergetool.prompt false
 
