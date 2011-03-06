@@ -82,8 +82,8 @@ Additionally, you should explore using `git stash` on your own.
 git config --global color.ui true
 git config --global alias.hist 'log --pretty=format:"%h %ad | %s%d [%an]" --graph --date=short'
 git config --global alias.deleteless-diff 'diff -M --diff-filter=ACMRTUXB'
-git config --global core.whitespace "fix,trailing-space,space-before-tab"
-git config --global apply.whitespace "fix,trailing-space,space-before-tab"
+# git config --global core.whitespace "trailing-space,space-before-tab" # enabled by default
+git config --global apply.whitespace "fix"
 git config --global merge.tool meld # or kdiff3, or on Windows, use p4merge:
 # git config --global mergetool.p4merge.cmd 'p4merge.exe \\"$BASE\\" \\"$LOCAL\\" \\"$REMOTE\\" \\"$MERGED\\"'
 git config --global difftool.prompt false
