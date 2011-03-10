@@ -164,7 +164,7 @@ git remote prune origin
 
 Pull changes from the central repository into the current branch (note that `--rebase` is used to avoid polluting the timeline with unnecessary micro-merges)
 ```sh
-git pull --rebase
+git pull --rebase # optionally with remote and branchname, e.g. origin devel
 ```
 
 Delete the shared branch `task-1`
