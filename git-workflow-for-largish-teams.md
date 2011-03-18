@@ -289,9 +289,10 @@ git push --tags
 
 ## Cleaning
 
-Remove untracked files
+Remove untracked files and directories
 ```sh
-git clean # possibly with -d, -n, -X and -x
+git clean -dnx # Don’t actually remove anything, just show what would be done.
+git clean -fnx # CAREFUL with this!
 ```
 
 Let `git` do internal cleanup
