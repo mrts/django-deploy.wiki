@@ -244,9 +244,19 @@ Abandon changes that have not been committed
 git reset --hard # add origin/branchname to abandon changes in local branch
 ```
 
+Interactively pick changes that will be abandoned
+```sh
+git checkout --patch
+```
+
 Unstage changes that have not been committed
 ```sh
 git reset
+```
+
+Interactively pick changes that will be unstaged
+```sh
+git reset --patch
 ```
 
 Undo last commit
