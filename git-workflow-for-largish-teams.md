@@ -301,8 +301,8 @@ git push --tags
 
 Remove untracked files and directories
 ```sh
-git clean -dnx # Don’t actually remove anything, just show what would be done.
-git clean -fnx # CAREFUL with this!
+git clean -ndx # Don’t actually remove anything, just show what would be done.
+git clean -fdx # CAREFUL with this!
 ```
 
 Let `git` do internal cleanup
