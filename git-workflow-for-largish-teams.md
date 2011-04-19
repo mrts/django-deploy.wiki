@@ -92,8 +92,8 @@ git config --global mergetool.prompt false
 # repo-specific settings
 git config branch.autosetupmerge true
 git config branch.autosetuprebase always # use rebase when pulling
-git config devel.mergeoptions '--no-ff'
-git config master.mergeoptions '--no-ff'
+git config branch.devel.mergeoptions '--no-ff'
+git config branch.master.mergeoptions '--no-ff'
 ```
 
 Additionally, [consistent CRLF handling](http://progit.org/book/ch7-1.html) is essential,
