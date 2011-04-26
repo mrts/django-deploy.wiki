@@ -97,7 +97,9 @@ git config branch.master.mergeoptions '--no-ff'
 ```
 
 Additionally, [consistent CRLF handling](http://progit.org/book/ch7-1.html) is essential,
-but depends on the project conventions. _Hint: use `git config --global core.autocrlf false` in Windows._
+but depends on the project conventions.
+
+_Hint: use `git config --global core.autocrlf false` in a Windows-only project._
 
 ## Setting up
 
