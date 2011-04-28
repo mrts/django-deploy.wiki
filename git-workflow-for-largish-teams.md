@@ -88,10 +88,11 @@ git config --global merge.tool meld # or kdiff3, or on Windows, use p4merge:
 # git config --global mergetool.p4merge.cmd 'p4merge.exe \\"$BASE\\" \\"$LOCAL\\" \\"$REMOTE\\" \\"$MERGED\\"'
 git config --global difftool.prompt false
 git config --global mergetool.prompt false
+# in essence, the following can be repo-specific as well
+git config --global branch.autosetupmerge true
+git config --global branch.autosetuprebase always # use rebase when pulling
 
 # repo-specific settings
-git config branch.autosetupmerge true
-git config branch.autosetuprebase always # use rebase when pulling
 git config branch.devel.mergeoptions '--no-ff'
 git config branch.master.mergeoptions '--no-ff'
 ```
