@@ -97,10 +97,9 @@ git config branch.devel.mergeoptions '--no-ff'
 git config branch.master.mergeoptions '--no-ff'
 ```
 
-Additionally, [consistent CRLF handling](http://progit.org/book/ch7-1.html) is essential,
-but depends on the project conventions.
+Additionally, [consistent](http://help.github.com/dealing-with-lineendings/) [CRLF handling](http://progit.org/book/ch7-1.html) is essential, but depends on the project conventions.
 
-_Hint: use `git config --global core.autocrlf false` and `git config --global core.whitespace cr-at-eol` in a Windows-only project._
+_Quick tip: use `git config --global core.autocrlf false` and `git config --global core.whitespace cr-at-eol` in CRLF-land, i.e. if the project is Windows-only and you need to adapt._
 
 ## Setting up
 
