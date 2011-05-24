@@ -299,7 +299,7 @@ Share it upstream
 git push --tags
 ```
 
-## Cleaning
+## Miscellany
 
 Remove untracked files and directories
 ```sh
@@ -310,4 +310,9 @@ git clean -fdx # CAREFUL with this!
 Let `git` do internal cleanup
 ```sh
 git gc
+```
+
+Export a sub-path
+```sh
+find some-path -type f -print0 | xargs -0 git checkout-index -f --prefix=/some/other/path/
 ```
