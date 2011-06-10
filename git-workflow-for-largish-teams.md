@@ -125,6 +125,7 @@ git pull --rebase
 ... devel has changed upstream ...
 git checkout devel
 git pull --rebase
+# if rebase fails, use git rebase --abort and git merge origin/devel
 git checkout task-1
 git rebase devel # NB! use merge if non-fast-forward or if it is important to mark that merge has occurred
 ```
@@ -218,7 +219,12 @@ git checkout devel
 git merge --no-ff task-1 # always generate a merge commit
 ```
 
-Undo a merge or rebase
+If a rebase does not just work, it's easier to abort and do a merge instead
+```sh
+git rebase --abort
+```
+
+Undo a merge (works for rebase as well, but better use `--abort` as above)
 ```sh
 git reset --hard ORIG_HEAD # or HEAD@{1}
 ```
@@ -226,6 +232,7 @@ git reset --hard ORIG_HEAD # or HEAD@{1}
 When a merge conflict occurs and you want to use the upstream version of the file
 ```sh
 git checkout --theirs filename # or --ours for the version in current branch
+git add filename
 ```
 
 Graphical merge tools, and especially `meld`, make merge conflict resolution a pleasant experience
