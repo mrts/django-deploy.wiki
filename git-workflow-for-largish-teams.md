@@ -221,7 +221,10 @@ git merge --no-ff task-1 # always generate a merge commit
 
 If a rebase does not just work, it's easier to abort and do a merge instead
 ```sh
+git rebase devel
+# conflicts occur
 git rebase --abort
+git merge devel
 ```
 
 Undo a merge (works for rebase as well, but better use `--abort` as above)
