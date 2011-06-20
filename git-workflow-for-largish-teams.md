@@ -111,36 +111,31 @@ Avoid problems with file name cases:
 git config --global core.ignorecase true
 ```
 
-Use either _WinMerge_, _k3diff_ (just works with no extra argument configuration except `/dev/null` handling) or _p4merge_. (INSTRUCTIONS FOR MERGING WITH WINMERGE UNFINISHED):
+Use either _WinMerge_, _k3diff_ or _p4merge_. _p4merge_ is recommended, it can be downloaded from [Perforce Downloads](http://www.perforce.com/perforce/downloads/platform.html) (choose P4Merge). All these tools need a wrapper script that does argument substitution for `/dev/null`. Paste this to _Git Bash_ shell to automatically create the script:
 ```sh
-git config --global diff.tool winmerge
-git config --global merge.tool winmerge
-git config --global difftool.winmerge.cmd 'winmerge-diff.sh "$LOCAL" "$REMOTE"'
-git config --global mergetool.winmerge.cmd 'winmerge-merge.sh "$LOCAL" "$REMOTE" "$MERGED"'
+mkdir -p ~/bin
+cat <<EOF > ~/bin/p4mergetool.sh
+#!/bin/bash
+NULL="$TMP/p4merge.NULL" && touch "$NULL"
 
-# or for p4merge
-# git config --global mergetool.p4merge.cmd 'p4merge.exe "$BASE" "$LOCAL" "$REMOTE" "$MERGED"'
+ARGS=()
+for arg in "$@"; do { [[ "$arg" == "/dev/null" ]] && arg="$NULL"; ARGS+=("$arg"); } done
+
+p4merge "${ARGS[@]}"
+
+rm -f "$NULL"
+EOF
 ```
 
-The `winmerge-diff.sh` script referred to above:
+If you have a recent _git_, then configuring _p4merge_ to be the default for `git difftool` and `git mergetool` is quite straightforward:
 ```sh
-#!/bin/sh
-ARG1=$1
-ARG2=$2
-WINMERGE_NULLFILE="$TMP/winmerge.null"
-echo Launching WinMergeU.exe: $ARG1 $ARG2
-if [ "$ARG1" = "/dev/null" ] 
-then
-	touch "$WINMERGE_NULLFILE"
-	ARG1=$WINMERGE_NULLFILE
-elif [ "$ARG2" = "/dev/null" ] 
-then
-	touch "$WINMERGE_NULLFILE"
-	ARG2=$WINMERGE_NULLFILE
-fi
-
-"C:/Program Files/WinMerge/WinMergeU.exe" -e -u -wl -wr -dl "Local: $ARG1" -dr "Remote: $ARG2" "$ARG1" "$ARG2"
+git config --global merge.tool p4merge
+git config --global mergetool.p4merge.path p4mergetool.sh # assume ~/bin is in PATH
 ```
+
+Similar guidelines apply for _kdiff3_.
+
+Configuring WinMerge is more involved, so that is not covered here.
 
 ## Setting up
 
