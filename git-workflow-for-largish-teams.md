@@ -78,7 +78,7 @@ Additionally, you should explore using `git stash` on your own.
 ## Recommended git settings
 
 ```sh
-# global settings
+# Global settings
 git config --global color.ui true
 git config --global alias.hist 'log --pretty=format:"%h %ad | %s%d [%an]" --graph --date=short'
 git config --global alias.deleteless-diff 'diff -M --diff-filter=ACMRTUXB'
