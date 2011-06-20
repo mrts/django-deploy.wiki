@@ -87,11 +87,12 @@ git config --global apply.whitespace "fix"
 git config --global merge.tool meld # or kdiff3
 git config --global mergetool.prompt false
 # git config --global mergetool.keepBackup false # does not preserve .orig files with conflict markers
-# in essence, the following can be repo-specific as well
+
+# In essence, the following can be repo-specific as well
 git config --global branch.autosetupmerge true
 git config --global branch.autosetuprebase always # use rebase when pulling
 
-# repo-specific settings
+# Repo-specific settings
 git config branch.devel.mergeoptions '--no-ff'
 git config branch.master.mergeoptions '--no-ff'
 ```
