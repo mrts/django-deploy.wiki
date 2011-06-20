@@ -85,8 +85,8 @@ git config --global alias.deleteless-diff 'diff -M --diff-filter=ACMRTUXB'
 # git config --global core.whitespace "trailing-space,space-before-tab" # enabled by default
 git config --global apply.whitespace "fix"
 git config --global merge.tool meld # or kdiff3
-git config --global difftool.prompt false
 git config --global mergetool.prompt false
+# git config --global mergetool.keepBackup false # does not preserve .orig files with conflict markers
 # in essence, the following can be repo-specific as well
 git config --global branch.autosetupmerge true
 git config --global branch.autosetuprebase always # use rebase when pulling
