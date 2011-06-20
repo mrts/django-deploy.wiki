@@ -84,8 +84,7 @@ git config --global alias.hist 'log --pretty=format:"%h %ad | %s%d [%an]" --grap
 git config --global alias.deleteless-diff 'diff -M --diff-filter=ACMRTUXB'
 # git config --global core.whitespace "trailing-space,space-before-tab" # enabled by default
 git config --global apply.whitespace "fix"
-git config --global merge.tool meld # or kdiff3, or on Windows, use p4merge:
-# git config --global mergetool.p4merge.cmd 'p4merge.exe "$BASE" "$LOCAL" "$REMOTE" "$MERGED"'
+git config --global merge.tool meld # or kdiff3
 git config --global difftool.prompt false
 git config --global mergetool.prompt false
 # in essence, the following can be repo-specific as well
@@ -99,7 +98,49 @@ git config branch.master.mergeoptions '--no-ff'
 
 Additionally, [consistent](http://help.github.com/dealing-with-lineendings/) [CRLF handling](http://progit.org/book/ch7-1.html) is essential, but depends on the project conventions.
 
-_Quick tip: use `git config --global core.autocrlf false` and `git config --global core.whitespace cr-at-eol` in CRLF-land, i.e. if the project is Windows-only and you need to adapt._
+### Windows-specific settings
+
+If the project is Windows-only or you need to adapt to CRLF-land, use CRLF throughout:
+```sh
+git config --global core.autocrlf false
+git config --global core.whitespace cr-at-eol
+```
+
+Avoid problems with file name cases:
+```sh
+git config --global core.ignorecase true
+```
+
+Use either WinMerge, k3diff or p4merge (INSTRUCTIONS UNFINISHED):
+```sh
+git config --global diff.tool winmerge
+git config --global merge.tool winmerge
+git config --global mergetool.winmerge.cmd 'winmerge.sh "$LOCAL" "$REMOTE"'
+git config --global difftool.winmerge.cmd 'winmerge.sh "$LOCAL" "$REMOTE"'
+
+# or for p4merge
+# git config --global mergetool.p4merge.cmd 'p4merge.exe "$BASE" "$LOCAL" "$REMOTE" "$MERGED"'
+```
+
+A helpful `winmerge.sh` script
+```sh
+#!/bin/sh
+ARG1=$1
+ARG2=$2
+WINMERGE_NULLFILE="$TMP/winmerge.null"
+echo Launching WinMergeU.exe: $ARG1 $ARG2
+if [ "$ARG1" = "/dev/null" ] 
+then
+	touch "$WINMERGE_NULLFILE"
+	ARG1=$WINMERGE_NULLFILE
+elif [ "$ARG2" = "/dev/null" ] 
+then
+	touch "$WINMERGE_NULLFILE"
+	ARG2=$WINMERGE_NULLFILE
+fi
+
+"C:/Program Files/WinMerge/WinMergeU.exe" -e -ub -dl "$ARG1" -dr "$ARG2" "$ARG1" "$ARG2"
+```
 
 ## Setting up
 
