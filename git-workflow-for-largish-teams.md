@@ -114,7 +114,7 @@ git config --global core.ignorecase true
 Use either _WinMerge_, _k3diff_ or _p4merge_. _p4merge_ is recommended, it can be downloaded from [Perforce Downloads](http://www.perforce.com/perforce/downloads/platform.html) (choose P4Merge). All these tools need a wrapper script that does argument substitution for `/dev/null`. Paste this to a _Git Bash_ shell to automatically create the script:
 ```sh
 mkdir -p ~/bin
-cat <<EOF > ~/bin/p4mergetool.sh
+cat <<'EOF' > ~/bin/p4mergetool.sh
 #!/bin/bash
 NULL="$TMP/p4merge.NULL" && touch "$NULL"
 
