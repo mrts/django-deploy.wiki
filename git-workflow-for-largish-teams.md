@@ -111,18 +111,18 @@ Avoid problems with file name cases:
 git config --global core.ignorecase true
 ```
 
-Use either WinMerge, k3diff or p4merge (INSTRUCTIONS UNFINISHED):
+Use either _WinMerge_, _k3diff_ (just works with no extra argument configuration except `/dev/null` handling) or _p4merge_. (INSTRUCTIONS FOR MERGING WITH WINMERGE UNFINISHED):
 ```sh
 git config --global diff.tool winmerge
 git config --global merge.tool winmerge
-git config --global mergetool.winmerge.cmd 'winmerge.sh "$LOCAL" "$REMOTE"'
-git config --global difftool.winmerge.cmd 'winmerge.sh "$LOCAL" "$REMOTE"'
+git config --global difftool.winmerge.cmd 'winmerge-diff.sh "$LOCAL" "$REMOTE"'
+git config --global mergetool.winmerge.cmd 'winmerge-merge.sh "$LOCAL" "$REMOTE" "$MERGED"'
 
 # or for p4merge
 # git config --global mergetool.p4merge.cmd 'p4merge.exe "$BASE" "$LOCAL" "$REMOTE" "$MERGED"'
 ```
 
-A helpful `winmerge.sh` script
+The `winmerge-diff.sh` script referred to above:
 ```sh
 #!/bin/sh
 ARG1=$1
@@ -139,7 +139,7 @@ then
 	ARG2=$WINMERGE_NULLFILE
 fi
 
-"C:/Program Files/WinMerge/WinMergeU.exe" -e -ub -dl "$ARG1" -dr "$ARG2" "$ARG1" "$ARG2"
+"C:/Program Files/WinMerge/WinMergeU.exe" -e -u -wl -wr -dl "Local: $ARG1" -dr "Remote: $ARG2" "$ARG1" "$ARG2"
 ```
 
 ## Setting up
