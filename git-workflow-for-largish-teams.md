@@ -102,6 +102,7 @@ Additionally, [consistent](http://help.github.com/dealing-with-lineendings/) [CR
 ### Windows-specific settings
 
 If the project is Windows-only or you need to adapt to CRLF-land, use CRLF throughout:
+
 ```sh
 git config --global core.eol crlf
 git config --global core.autocrlf false
@@ -110,11 +111,13 @@ git config --global core.whitespace cr-at-eol
 ```
 
 Avoid problems with file name cases:
+
 ```sh
 git config --global core.ignorecase true
 ```
 
 Use either _TortoiseMerge_, _WinMerge_, _KDiff3_ or _P4Merge_. _P4Merge_ is recommended, it can be downloaded from [Perforce Downloads](http://www.perforce.com/perforce/downloads/platform.html). All these tools need a wrapper script that does argument substitution for `/dev/null`. Paste this to a _Git Bash_ shell to automatically create that script:
+
 ```sh
 mkdir -p ~/bin
 cat <<'EOF' > ~/bin/p4mergetool.sh
@@ -131,6 +134,7 @@ EOF
 ```
 
 If you have a recent _Git_, then configuring _P4Merge_ to be the default for `git difftool` and `git mergetool` is quite straightforward:
+
 ```sh
 git config --global merge.tool p4merge
 git config --global mergetool.p4merge.path p4mergetool.sh # assume ~/bin is in PATH
@@ -170,6 +174,7 @@ git rebase devel # NB! use merge if non-fast-forward or if it is important to ma
 ```
 
 When the task is done and has been reviewed, merge it to `devel` and delete it if it is no longer needed
+
 ```sh
 git diff devel # review while on task-1
 git checkout devel
@@ -182,34 +187,40 @@ git push origin :task-1
 ## Branching
 
 Create a local branch `task-1` and share it (by creating a remote branch)
+
 ```sh
 git checkout -b task-1 devel
 git push --set-upstream origin task-1
 ```
 
 Create a local branch `task-2` that tracks an existing remote branch
+
 ```sh
 git fetch origin # refresh branch list
 git checkout --track origin/task-2
 ```
 
 Create a local branch `task-3` from uncommitted changes in the checkout
+
 ```sh
 git stash
 git stash branch task-3
 ```
 
 Clean up the list of remote branches (retain only the ones that still exist)
+
 ```sh
 git remote prune origin
 ```
 
 Pull changes from the central repository into the current branch (note that `--rebase` is used to avoid polluting the timeline with unnecessary micro-merges)
+
 ```sh
 git pull --rebase # optionally with remote and branchname, e.g. origin devel
 ```
 
 Delete the shared branch `task-1`
+
 ```sh
 git checkout devel
 git branch -d task-1
@@ -232,6 +243,7 @@ Use `git difftool` instead of plain `diff` when doing larger code reviews. Graph
 Use `git diff devel` for ordinary task branch diffs (while on the task branch).
 
 Changes that occurred on `devel` since the topic branch `task-1` was started off it
+
 ```sh
 git diff task-1...devel
 ```
@@ -244,6 +256,7 @@ git deleteless-diff # alias for -M --diff-filter=ACMRTUXB, also explore --find-c
 ```
 
 Show a semantic tree state identifier, useful for labeling (like `svnversion`, only better)
+
 ```sh
 git describe # also --all --dirty --long --abbrev=8
 ```
@@ -253,12 +266,14 @@ git describe # also --all --dirty --long --abbrev=8
 Use `rebase` only when it does not break other developers' history.
 
 When merging to `devel` or `master`, use `--no-ff`
+
 ```sh
 git checkout devel
 git merge --no-ff task-1 # always generate a merge commit
 ```
 
 If a rebase does not just work, it's easier to abort and do a merge instead
+
 ```sh
 git rebase devel
 # conflicts occur
@@ -267,17 +282,20 @@ git merge devel
 ```
 
 Undo a merge (works for rebase as well, but better use `--abort` as above)
+
 ```sh
 git reset --hard ORIG_HEAD # or HEAD@{1}
 ```
 
 When a merge conflict occurs and you want to use the upstream version of the file
+
 ```sh
 git checkout --theirs filename # or --ours for the version in current branch
 git add filename
 ```
 
 Graphical merge tools, and especially `meld`, make merge conflict resolution a pleasant experience
+
 ```sh
 sudo apt-get install meld # or k3diff
 git mergetool
@@ -285,52 +303,62 @@ git mergetool
 
 ## Committing and amending
 
-Manually pick what will be commited
+Manually pick what will be committed
+
 ```sh
 git add --patch
 ```
 
 Abandon changes that have not been committed
+
 ```sh
 git reset --hard # add origin/branchname to abandon changes in local branch
 ```
 
 Interactively pick changes that will be abandoned
+
 ```sh
 git checkout --patch
 ```
 
 Unstage changes that have not been committed
+
 ```sh
 git reset
 ```
 
 Interactively pick changes that will be unstaged
+
 ```sh
 git reset --patch
 ```
 
 Undo last commit
+
 ```sh
 git reset --soft HEAD^
 ```
 
 Meld staged changes into the last commit
+
 ```sh
 git commit --amend # use -a and -m as with ordinary `commit`
 ```
 
 Extract specific files as they were in another commit
+
 ```sh
 git checkout HEAD~2 -- path/to/file
 ```
 
 Concatenate, remove or reorder commits
+
 ```sh
 git rebase --interactive HEAD~2 
 ```
 
 Uncommit latest changes from a single file
+
 ```sh
 git reset HEAD^ -- the-file
 git commit --amend # commit other changes, but not the-file
@@ -339,11 +367,13 @@ git commit --amend # commit other changes, but not the-file
 ## Tagging
 
 Create an annotated tag
+
 ```sh
 git tag -a v1.1.1 -m "Tagged version 1.1.1"
 ```
 
 Share it upstream
+
 ```sh
 git push --tags
 ```
@@ -351,17 +381,20 @@ git push --tags
 ## Miscellany
 
 Remove untracked files and directories
+
 ```sh
 git clean -ndx # Don’t actually remove anything, just show what would be done.
 git clean -fdx # CAREFUL with this!
 ```
 
 Let `git` do internal cleanup
+
 ```sh
 git gc
 ```
 
 Export a sub-path
+
 ```sh
 find some-path -type f -print0 | xargs -0 git checkout-index -f --prefix=/some/other/path/
 ```
