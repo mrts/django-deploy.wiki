@@ -272,6 +272,20 @@ git checkout devel
 git merge --no-ff task-1 # always generate a merge commit
 ```
 
+If you know that the merge will be non-trivial, merge without committing and review the diff before the final commit
+
+```sh
+git merge --no-commit --no-ff task-1
+# review changes now, amend as necessary
+git commit
+```
+
+Undo a merge (works for rebase as well, but better use `--abort` as below)
+
+```sh
+git reset --hard ORIG_HEAD # or HEAD@{1}
+```
+
 If a rebase does not just work, it's easier to abort and do a merge instead
 
 ```sh
@@ -279,12 +293,6 @@ git rebase devel
 # conflicts occur
 git rebase --abort
 git merge devel
-```
-
-Undo a merge (works for rebase as well, but better use `--abort` as above)
-
-```sh
-git reset --hard ORIG_HEAD # or HEAD@{1}
 ```
 
 When a merge conflict occurs and you want to use the upstream version of the file
