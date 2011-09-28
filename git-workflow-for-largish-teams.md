@@ -252,7 +252,8 @@ Detect renames and don't show deleted files
 
 ```sh
 git deleteless-diff # alias for -M --diff-filter=ACMRTUXB, also explore --find-copies-harder -B -C
-# Added (A), Copied (C), Deleted (D), Modified (M), Renamed (R), type changed (T), Unmerged (U), Unknown (X), pairing Broken (B)
+# Added (A), Copied (C), Deleted (D), Modified (M), Renamed (R), type changed (T),
+# Unmerged (U), Unknown (X), pairing Broken (B)
 ```
 
 Show a semantic tree state identifier, useful for labeling (like `svnversion`, only better)
