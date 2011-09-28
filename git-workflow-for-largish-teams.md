@@ -113,7 +113,7 @@ git config core.whitespace cr-at-eol
 Avoid problems with file name cases:
 
 ```sh
-git config --global core.ignorecase true
+git config core.ignorecase true
 ```
 
 Use either _TortoiseMerge_, _WinMerge_, _KDiff3_ or _P4Merge_. _P4Merge_ is recommended, it can be downloaded from [Perforce Downloads](http://www.perforce.com/perforce/downloads/platform.html). All these tools need a wrapper script that does argument substitution for `/dev/null`. Paste this to a _Git Bash_ shell to automatically create that script:
