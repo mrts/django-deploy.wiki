@@ -104,10 +104,10 @@ Additionally, [consistent](http://help.github.com/dealing-with-lineendings/) [CR
 If the project is Windows-only or you need to adapt to CRLF-land, use CRLF throughout:
 
 ```sh
-git config --global core.eol crlf
-git config --global core.autocrlf false
-git config --global core.safecrlf true
-git config --global core.whitespace cr-at-eol
+git config core.eol crlf
+git config core.autocrlf false
+git config core.safecrlf true
+git config core.whitespace cr-at-eol
 ```
 
 Avoid problems with file name cases:
