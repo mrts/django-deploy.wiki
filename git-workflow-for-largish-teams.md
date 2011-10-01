@@ -303,7 +303,7 @@ git checkout --theirs filename # or --ours for the version in current branch
 git add filename
 ```
 
-Graphical merge tools, and especially `meld`, make merge conflict resolution a pleasant experience
+Graphical merge tools, especially `meld`, make merge conflict resolution a pleasant experience
 
 ```sh
 sudo apt-get install meld # or k3diff
