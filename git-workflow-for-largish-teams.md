@@ -392,7 +392,7 @@ git push --tags
 Remove untracked files and directories
 
 ```sh
-git clean -ndx # Don’t actually remove anything, just show what would be done.
+git clean -ndx # Don't actually remove anything, just show what would be done.
 git clean -fdx # CAREFUL with this!
 ```
 
