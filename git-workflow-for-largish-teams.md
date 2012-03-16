@@ -407,3 +407,9 @@ Export a sub-path
 ```sh
 find some-path -type f -print0 | xargs -0 git checkout-index -f --prefix=/some/other/path/
 ```
+
+***
+
+# Useful links
+
+* [Short and sweet git and style guide from Copycopter](https://github.com/copycopter/style-guide)
