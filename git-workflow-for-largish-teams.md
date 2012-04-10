@@ -419,3 +419,4 @@ find some-path -type f -print0 | xargs -0 git checkout-index -f --prefix=/some/o
 # Useful links
 
 * [Short and sweet git and style guide from Copycopter](https://github.com/copycopter/style-guide)
+* [The semi-official git book](http://book.git-scm.com/)
