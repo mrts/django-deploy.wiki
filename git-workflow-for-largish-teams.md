@@ -373,7 +373,7 @@ git reset HEAD^ -- the-file
 git commit --amend # commit other changes, but not the-file
 ```
 
-Reverting (undoing a mistake with a new commit, will only revert changes in this specific changeset)
+Reverting (undoing a changeset with a new commit)
 
 ```sh
 git revert HEAD^ # use --no-commit to avoid automatic commit
