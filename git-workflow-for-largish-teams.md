@@ -360,7 +360,7 @@ Extract specific files as they were in another commit
 git checkout HEAD~2 -- path/to/file
 ```
 
-Concatenate, remove or reorder commits
+Concatenate, remove, reorder or undo commits (**CAREFUL: rewrites history**)
 
 ```sh
 git rebase --interactive HEAD~2 
@@ -371,6 +371,12 @@ Uncommit latest changes from a single file
 ```sh
 git reset HEAD^ -- the-file
 git commit --amend # commit other changes, but not the-file
+```
+
+Reverting (undoing a mistake with a new commit, will only revert changes in this specific changeset)
+
+```sh
+git revert HEAD^ # use --no-commit to avoid automatic commit
 ```
 
 ## Tagging
