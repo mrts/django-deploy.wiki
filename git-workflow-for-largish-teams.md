@@ -198,7 +198,7 @@ Create a local branch `task-2` that tracks an existing remote branch
 ```sh
 git fetch origin # refresh branch list
 git checkout --track origin/task-2
-# or just `git checkout --track task-2` in git since version 1.7.x
+# or just `git checkout task-2` in git since version 1.7.x
 ```
 
 Create a local branch `task-3` from uncommitted changes in the checkout
