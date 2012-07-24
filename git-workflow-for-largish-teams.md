@@ -380,6 +380,23 @@ Reverting (undoing a changeset with a new commit)
 git revert HEAD^ # use --no-commit to avoid automatic commit
 ```
 
+## Using the _reflog_
+
+For undoing catastrophic mistakes (e.g. recovering lost commits), git keeps the _reflog_, a journal of repository states and actions that change the state. It is possible to use the reflog for rolling back changes.
+
+Find out the state identifier before the mistake:
+
+```sh
+git reflog
+```
+
+Roll back to that state - **be careful to switch to the right branch as well**.
+
+```sh
+# git checkout task-1
+git reset --hard <<ref>> # where ref is the shasum or HEAD@\{NUMBER_FROM_REFLOG_HERE\} from reflog output
+```
+
 ## Tagging
 
 Create an annotated tag
