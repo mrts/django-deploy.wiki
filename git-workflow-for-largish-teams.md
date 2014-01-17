@@ -117,7 +117,7 @@ Avoid problems with file name cases:
 git config core.ignorecase true
 ```
 
-Use either _TortoiseMerge_, _WinMerge_, _KDiff3_ or _P4Merge_. _P4Merge_ is recommended, it can be downloaded from [Perforce Downloads](http://www.perforce.com/perforce/downloads/platform.html). All these tools need a wrapper script that does argument substitution for `/dev/null`. Paste this to a _Git Bash_ shell to automatically create that script:
+Use either _TortoiseMerge_, _WinMerge_, _KDiff3_ or _P4Merge_. _P4Merge_ can be downloaded from [Perforce Downloads](http://www.perforce.com/perforce/downloads/platform.html). All these tools need a wrapper script that does argument substitution for `/dev/null`. Paste this to a _Git Bash_ shell to automatically create that script:
 
 ```sh
 mkdir -p ~/bin
@@ -141,7 +141,18 @@ git config --global merge.tool p4merge
 git config --global mergetool.p4merge.path p4mergetool.sh # assume ~/bin is in PATH
 ```
 
-Similar guidelines apply for _KDiff3_ and _TortoiseMerge_.
+For _KDiff3_, first add `C:\Program Files\KDiff3` to system path, then run
+```sh
+git config --global merge.tool kdiff3
+
+# * you may need to specify KDiff3 path explicitly:
+# git config --global meregtool.kdiff3.path "C:/Program Files/KDiff3/kdiff3.exe"
+
+# * you may need to use the shell script above:
+# git config --global mergetool.kdiff3.path kdiff3mergetool.sh # change the above sample for kdiff3
+```
+
+Similar guidelines apply for _TortoiseMerge_.
 
 Configuring _WinMerge_ is more involved, so that is not covered here.
 
