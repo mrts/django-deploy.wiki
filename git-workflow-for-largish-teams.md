@@ -87,6 +87,7 @@ git config --global alias.deleteless-diff 'diff -M --diff-filter=ACMRTUXB'
 git config --global apply.whitespace "fix"
 git config --global merge.tool meld # or kdiff3
 git config --global mergetool.prompt false
+git config --global push.default simple
 # git config --global mergetool.keepBackup false # does not preserve .orig files with conflict markers
 
 # In essence, the following can be repo-specific as well
