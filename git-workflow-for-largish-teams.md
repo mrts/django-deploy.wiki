@@ -99,7 +99,7 @@ git config branch.devel.mergeoptions '--no-ff'
 git config branch.master.mergeoptions '--no-ff'
 ```
 
-Additionally, [consistent](http://help.github.com/dealing-with-lineendings/) [CRLF handling](http://progit.org/book/ch7-1.html) is essential, but depends on the project conventions.
+Additionally, [consistent](https://help.github.com/articles/dealing-with-line-endings/) [CRLF handling](http://adaptivepatchwork.com/2012/03/01/mind-the-end-of-your-line/) is essential, but depends on the project conventions.
 
 ### Windows-specific settings
 
@@ -111,6 +111,8 @@ git config core.autocrlf false
 git config core.safecrlf true
 git config core.whitespace cr-at-eol
 ```
+
+Or, even better, use a `.gitignore` file in the root of the repository, see the [recommendation from Daniel Jomphe at StackOverflow](http://stackoverflow.com/a/10855862).
 
 Avoid problems with file name cases:
 
