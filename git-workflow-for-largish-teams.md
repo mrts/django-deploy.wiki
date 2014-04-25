@@ -106,13 +106,12 @@ Additionally, [consistent](https://help.github.com/articles/dealing-with-line-en
 If the project is Windows-only or you need to adapt to CRLF-land, use CRLF throughout:
 
 ```sh
-git config core.eol crlf
 git config core.autocrlf false
-git config core.safecrlf true
+git config core.safecrlf true # or 'warn'
 git config core.whitespace cr-at-eol
 ```
 
-Or, even better, use a `.gitignore` file in the root of the repository, see the [recommendation from Daniel Jomphe at StackOverflow](http://stackoverflow.com/a/10855862).
+Or, even better, use a `.gitattributes` file in the root of the repository, see the [recommendation from Daniel Jomphe at StackOverflow](http://stackoverflow.com/a/10855862).
 
 Avoid problems with file name cases:
 
