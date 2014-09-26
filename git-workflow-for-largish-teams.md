@@ -258,11 +258,23 @@ Use `git difftool` instead of plain `diff` when doing larger code reviews. Graph
 
 Use `git diff devel` for ordinary task branch diffs (while on the task branch).
 
-Changes that occurred on `devel` since the topic branch `task-1` was started off it
+Changes in the topic branch only if `devel` has unmerged changes
 
 ```sh
 git diff devel...
 # equivalent to `git diff devel...HEAD`
+```
+
+Changes in local branch compared with remote branch
+
+```sh
+git diff  @{u}...
+```
+
+Changes in `devel` since the topic branch `task-1` was started off it
+
+```sh
+git diff task-1...devel
 ```
 
 Detect renames and don't show deleted files
