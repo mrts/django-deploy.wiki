@@ -261,7 +261,8 @@ Use `git diff devel` for ordinary task branch diffs (while on the task branch).
 Changes that occurred on `devel` since the topic branch `task-1` was started off it
 
 ```sh
-git diff task-1...devel
+git diff devel...
+# equivalent to `git diff devel...HEAD`
 ```
 
 Detect renames and don't show deleted files
