@@ -120,42 +120,33 @@ Avoid problems with file name cases:
 git config core.ignorecase true
 ```
 
-Use either _TortoiseMerge_, _WinMerge_, _KDiff3_ or _P4Merge_. _P4Merge_ can be downloaded from [Perforce Downloads](http://www.perforce.com/perforce/downloads/platform.html). All these tools need a wrapper script that does argument substitution for `/dev/null`. Paste this to a _Git Bash_ shell to automatically create that script:
+Use either _TortoiseMerge_, _WinMerge_, _[KDiff3](http://sourceforge.net/projects/kdiff3/files/kdiff3/)_ or _[P4Merge]_. _P4Merge_ can be downloaded from [Perforce Downloads](http://www.perforce.com/perforce/downloads/platform.html). All these tools need a wrapper script that does argument substitution for `/dev/null`. Paste this to a _Git Bash_ shell to automatically create that script:
 
 ```sh
+export TOOL=kdiff3
+export TOOL_EXE='/c/Program\ Files/KDiff3/kdiff3.exe'
+
 mkdir -p ~/bin
-cat <<'EOF' > ~/bin/p4mergetool.sh
+
+cat <<EOF > ~/bin/${TOOL}tool.sh
 #!/bin/bash
-NULL="$TMP/p4merge.NULL" && touch "$NULL"
+NULL="\$TMP/${TOOL}.NULL" && touch "\$NULL"
 
 ARGS=()
-for arg in "$@"; do { [[ "$arg" == "/dev/null" ]] && arg="$NULL"; ARGS+=("$arg"); } done
+for arg in "\$@"; do { [[ "\$arg" == "/dev/null" ]] && arg="\$NULL"; ARGS+=("\$arg"); } done
 
-p4merge "${ARGS[@]}"
+${TOOL_EXE} "\${ARGS[@]}"
 
-rm -f "$NULL"
+rm -f "\$NULL"
 EOF
 ```
 
-If you have a recent _Git_, then configuring _P4Merge_ to be the default for `git difftool` and `git mergetool` is quite straightforward:
+If you have a recent _Git_, then configuring the chosen tool to be the default for `git difftool` and `git mergetool` is quite straightforward:
 
 ```sh
-git config --global merge.tool p4merge
-git config --global mergetool.p4merge.path p4mergetool.sh # assume ~/bin is in PATH
+git config --global merge.tool ${TOOL}
+git config --global mergetool.${TOOL}.path ${TOOL}tool.sh # assume ~/bin is in PATH
 ```
-
-For _KDiff3_, first add `C:\Program Files\KDiff3` to system path, then run
-```sh
-git config --global merge.tool kdiff3
-
-# * you may need to specify KDiff3 path explicitly:
-# git config --global meregtool.kdiff3.path "C:/Program Files/KDiff3/kdiff3.exe"
-
-# * you may need to use the shell script above:
-# git config --global mergetool.kdiff3.path kdiff3mergetool.sh # change the above sample for kdiff3
-```
-
-Similar guidelines apply for _TortoiseMerge_.
 
 Configuring _WinMerge_ is more involved, so that is not covered here.
 
