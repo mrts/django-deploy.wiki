@@ -120,7 +120,7 @@ Avoid problems with file name cases:
 git config core.ignorecase true
 ```
 
-Use either _TortoiseMerge_, _WinMerge_, _[KDiff3](http://sourceforge.net/projects/kdiff3/files/kdiff3/)_ or _[P4Merge]_. _P4Merge_ can be downloaded from [Perforce Downloads](http://www.perforce.com/perforce/downloads/platform.html). All these tools need a wrapper script that does argument substitution for `/dev/null`. Paste this to a _Git Bash_ shell to automatically create that script:
+Use either _TortoiseMerge_, _WinMerge_, _[KDiff3](http://sourceforge.net/projects/kdiff3/files/kdiff3/)_ or _P4Merge_. _P4Merge_ can be downloaded from [Perforce Downloads](http://www.perforce.com/perforce/downloads/platform.html). All these tools need a wrapper script that does argument substitution for `/dev/null`. Paste this to a _Git Bash_ shell to automatically create that script:
 
 ```sh
 export TOOL=kdiff3
