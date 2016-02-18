@@ -79,25 +79,31 @@ Additionally, you should explore using `git stash` on your own.
 
 ```sh
 # Global settings
-git config --global color.ui true
+
+# essential sane defaults
+git config --global push.default simple
+git config --global pull.ff only
+
+# conveniencies
 git config --global alias.hist 'log --graph --date=short --pretty=format:"%h %ad | %s%d [%an]"'
 git config --global alias.lg "log --graph --abbrev-commit --color --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset'"
 git config --global alias.undo-commit 'reset --soft HEAD^'
+
+# less essential
+git config --global color.ui true
 git config --global alias.deleteless-diff 'diff -M --diff-filter=ACMRTUXB'
 # git config --global core.whitespace "trailing-space,space-before-tab" # enabled by default
 git config --global apply.whitespace "fix"
 git config --global merge.tool meld # or kdiff3
 git config --global mergetool.prompt false
-git config --global push.default simple
 # git config --global mergetool.keepBackup false # does not preserve .orig files with conflict markers
 
-# In essence, the following can be repo-specific as well
-git config --global branch.autosetupmerge true
-git config --global branch.autosetuprebase always # use rebase when pulling
-
-# Repo-specific settings
-git config branch.devel.mergeoptions '--no-ff'
-git config branch.master.mergeoptions '--no-ff'
+# less relevant
+# git config --global branch.autosetupmerge true
+# git config --global branch.autosetuprebase always # use rebase when pulling
+# repo-specific settings
+# git config branch.devel.mergeoptions '--no-ff'
+# git config branch.master.mergeoptions '--no-ff'
 ```
 
 Additionally, [consistent](https://help.github.com/articles/dealing-with-line-endings/) [CRLF handling](http://adaptivepatchwork.com/2012/03/01/mind-the-end-of-your-line/) is essential, but depends on the project conventions.
