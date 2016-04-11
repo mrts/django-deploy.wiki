@@ -251,7 +251,8 @@ Use `log` or `hist` for examining history.
 
 Use `show` to see the contents of a commit.
 
-Use `git difftool` instead of plain `diff` when doing larger code reviews. Graphical tools are helpful.
+Use `git difftool -d` instead of plain `diff` when doing larger code reviews. Graphical tools are helpful.
+`-d` opens the full diff in one window instead of popping up new difftool windows for each file.
 
 Use `git diff devel` for ordinary task branch diffs (while on the task branch).
 
