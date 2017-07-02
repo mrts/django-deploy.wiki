@@ -89,6 +89,9 @@ git config --global alias.hist 'log --graph --date=short --pretty=format:"%h %ad
 git config --global alias.lg "log --graph --abbrev-commit --color --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset'"
 git config --global alias.undo-commit 'reset --soft HEAD^'
 
+# change comment character to use # for referring to issues
+git config core.commentchar ';'
+
 # less essential
 git config --global color.ui true
 git config --global alias.deleteless-diff 'diff -M --diff-filter=ACMRTUXB'
