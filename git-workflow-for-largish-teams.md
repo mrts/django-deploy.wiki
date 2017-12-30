@@ -90,7 +90,7 @@ git config --global alias.lg "log --graph --abbrev-commit --color --pretty=forma
 git config --global alias.undo-commit 'reset --soft HEAD^'
 
 # change comment character to use # for referring to issues
-git config core.commentchar ';'
+git config --global core.commentchar ';'
 
 # less essential
 git config --global color.ui true
